@@ -18,37 +18,9 @@ function hasSessionCookie(request: NextRequest): boolean {
   );
 }
 
-async function hasVerifiedSession(request: NextRequest): Promise<boolean> {
-  if (!hasSessionCookie(request)) {
-    return false;
-  }
-
-  try {
-    const sessionResponse = await fetch(new URL("/api/auth/get-session", request.url), {
-      method: "GET",
-      headers: {
-        cookie: request.headers.get("cookie") ?? "",
-      },
-      cache: "no-store",
-    });
-
-    if (!sessionResponse.ok) {
-      return false;
-    }
-
-    const payload = (await sessionResponse.json()) as
-      | { user?: { id?: string | null } | null }
-      | null;
-
-    return Boolean(payload?.user?.id);
-  } catch {
-    return false;
-  }
-}
-
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  const isAuthenticated = await hasVerifiedSession(request);
+  const isAuthenticated = hasSessionCookie(request);
   const isPublicRoute = PUBLIC_ROUTES.has(pathname);
 
   if (!isAuthenticated && !isPublicRoute) {
