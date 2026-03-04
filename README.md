@@ -34,9 +34,11 @@ npm install
 
 ```env
 MONGODB_URI=mongodb://localhost:27017/finance-tracker
+BETTER_AUTH_SECRET=your-random-32-plus-char-secret
 BETTER_AUTH_URL=http://localhost:3000
-NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
 ```
+
+`NEXT_PUBLIC_BETTER_AUTH_URL` is optional and should only be set when you intentionally call auth from another origin.
 
 3. Start the app:
 
@@ -45,6 +47,16 @@ npm run dev
 ```
 
 4. Open: `http://localhost:3000`
+
+## Vercel Env
+
+Set these in Vercel Project Settings for `Production` and `Preview`:
+
+```env
+MONGODB_URI=...
+BETTER_AUTH_SECRET=...
+BETTER_AUTH_URL=https://personal-finance-lite.vercel.app
+```
 
 ## Commands
 
