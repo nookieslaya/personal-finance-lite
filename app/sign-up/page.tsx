@@ -11,13 +11,13 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
 import { signUp } from "@/lib/auth/auth-client";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 
-export default function SignUp() {
+function SignUpContent() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -137,5 +137,23 @@ export default function SignUp() {
         </form>
       </Card>
     </div>
+  );
+}
+
+export default function SignUp() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-white p-4">
+          <Card className="w-full max-w-md border-gray-200 shadow-lg">
+            <CardContent className="py-10 text-center text-sm text-gray-600">
+              Loading sign up...
+            </CardContent>
+          </Card>
+        </div>
+      }
+    >
+      <SignUpContent />
+    </Suspense>
   );
 }

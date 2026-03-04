@@ -1,6 +1,6 @@
 # Finance Tracker
 
-Prosta aplikacja do zarzadzania wydatkami: kategorie, budzety miesieczne, raporty i dashboard.
+A lightweight personal finance app for managing expenses, categories, monthly budgets, reports, and a dashboard.
 
 ## Stack
 
@@ -8,29 +8,29 @@ Prosta aplikacja do zarzadzania wydatkami: kategorie, budzety miesieczne, raport
 - React 19 + TypeScript
 - MongoDB + Mongoose
 - Better Auth
-- Tailwind CSS + komponenty UI
-- Recharts (wykresy)
+- Tailwind CSS + UI components
+- Recharts
 
-## Funkcje
+## Features
 
-- Logowanie i rejestracja
-- Ochrona tras dla niezalogowanych (redirect do `/sign-in`)
-- Wydatki: dodawanie, filtrowanie, usuwanie
-- Kategorie: tworzenie i podsumowanie
-- Budzety miesieczne: globalny i per kategoria
-- Raporty: trendy, dystrybucja, insighty
-- Toasty sukcesu i bledu
-- Walidacja requestow API (Zod)
+- Sign in and sign up
+- Route protection for unauthenticated users (redirect to `/sign-in`)
+- Expenses: create, filter, delete
+- Categories: create and monthly summary
+- Monthly budgets: overall and per category
+- Reports: trends, distribution, spending insights
+- Success and error toasts
+- API request validation with Zod
 
-## Szybki start
+## Quick Start
 
-1. Zainstaluj zaleznosci:
+1. Install dependencies:
 
 ```bash
 npm install
 ```
 
-2. Dodaj `.env.local`:
+2. Add `.env.local`:
 
 ```env
 MONGODB_URI=mongodb://localhost:27017/finance-tracker
@@ -38,21 +38,21 @@ BETTER_AUTH_URL=http://localhost:3000
 NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
 ```
 
-3. Uruchom aplikacje:
+3. Start the app:
 
 ```bash
 npm run dev
 ```
 
-4. Otworz: `http://localhost:3000`
+4. Open: `http://localhost:3000`
 
-## Komendy
+## Commands
 
-- `npm run dev` - development
-- `npm run build` - build produkcyjny
-- `npm run start` - start po buildzie
+- `npm run dev` - development server
+- `npm run build` - production build
+- `npm run start` - run production build
 - `npm run lint` - lint
-- `npx tsc --noEmit` - type-check
+- `npx tsc --noEmit` - type check
 
 ## API
 
@@ -63,13 +63,13 @@ npm run dev
 - `GET /api/reports`
 - `ALL /api/auth/[...all]`
 
-## Widoki
+## Routes
 
 - `/` - dashboard
-- `/expanses` - wydatki
-- `/categories` - kategorie
-- `/reports` - raporty
-- `/sign-in` - logowanie
-- `/sign-up` - rejestracja
+- `/expanses` - expenses
+- `/categories` - categories
+- `/reports` - reports
+- `/sign-in` - sign in
+- `/sign-up` - sign up
 
-Uwaga: sciezka `/expanses` jest celowo taka sama jak w kodzie projektu.
+Note: the `/expanses` path intentionally matches the current codebase naming.
